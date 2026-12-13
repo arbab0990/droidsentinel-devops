@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: DroidSentinel Dashboards
+    orgId: 1
+    folder: DroidSentinel
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/dashboards

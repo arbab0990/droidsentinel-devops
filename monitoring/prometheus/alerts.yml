@@ -1,0 +1,29 @@
+groups:
+  - name: droidsentinel_container_alerts
+    rules:
+      - alert: WebAppDown
+        expr: up{job="droidsentinel-webapp"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "DroidSentinel web application is unreachable"
+          description: "Prometheus failed to scrape webapp:8000/metrics for 30 seconds."
+
+      - alert: ContainerHighCPU
+        expr: sum by (name) (rate(container_cpu_usage_seconds_total{name=~"droidsentinel.*"}[2m])) > 0.80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High container CPU usage on {{ $labels.name }}"
+          description: "Container {{ $labels.name }} CPU usage exceeded 80% of one core for 1 minute."
+
+      - alert: ContainerHighMemory
+        expr: container_memory_working_set_bytes{name=~"droidsentinel.*"} > 512 * 1024 * 1024
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High container memory usage on {{ $labels.name }}"
+          description: "Container {{ $labels.name }} working set exceeded 512 MiB."
