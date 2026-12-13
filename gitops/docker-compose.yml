@@ -1,0 +1,40 @@
+networks:
+  gitops_net:
+    driver: bridge
+
+volumes:
+  gitops_pg_data:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gitops-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-droidsentinel}
+      POSTGRES_USER: ${POSTGRES_USER:-droid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - gitops_pg_data:/var/lib/postgresql/data
+    networks:
+      - gitops_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-droid} -d ${POSTGRES_DB:-droidsentinel}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  webapp:
+    image: droidsentinel-web:${APP_VERSION:-1.0.0}
+    container_name: gitops-webapp
+    ports:
+      - "8000:8000"
+    environment:
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-droid}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-droidsentinel}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - gitops_net
+    restart: unless-stopped
