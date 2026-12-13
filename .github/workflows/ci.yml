@@ -28,7 +28,7 @@ jobs:
           pip check
 
       - name: Run unit & API tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Run Bandit SAST security scan
         run: bandit -r app -ll
