@@ -146,7 +146,7 @@ def index(session: Session = Depends(get_session)):
 </head>
 <body>
   <div class="card">
-    <h1>DroidSentinel APK Scanner <span class="badge">v{APP_VERSION}</span></h1>
+    <h1>DroidSentinel DevOps Scanner <span class="badge">v{APP_VERSION}</span></h1>
     <p>Containerized FastAPI + PostgreSQL static APK scanner. Endpoints: <a href="/health">/health</a> · <a href="/metrics">/metrics</a> · <a href="/api/scans">/api/scans</a></p>
     <form id="uploadForm">
       <input type="file" id="apkFile" name="file" accept=".apk" required />
