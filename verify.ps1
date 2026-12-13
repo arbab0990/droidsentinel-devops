@@ -20,7 +20,7 @@ try {
     if (-not ((Get-Content Dockerfile) -match '^USER appuser')) {
         throw "Security check failed: Dockerfile must switch to non-root USER appuser."
     }
-    & $Python -c "import json, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in ['docker-compose.yml', '.github/workflows/ci.yml', 'monitoring/prometheus/prometheus.yml', 'monitoring/prometheus/alerts.yml', 'monitoring/grafana/provisioning/datasources/prometheus.yml', 'monitoring/grafana/provisioning/dashboards/dashboards.yml', 'gitops/docker-compose.yml', 'gitops/argocd/application.yaml']]; json.load(open('monitoring/grafana/dashboards/container_monitoring.json', encoding='utf-8')); print('CONFIGS_OK')"
+    & $Python -c "import json, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in ['docker-compose.yml', '.github/workflows/ci.yml', 'jenkins/casc.yaml', 'monitoring/prometheus/prometheus.yml', 'monitoring/prometheus/alerts.yml', 'monitoring/alertmanager/alertmanager.yml', 'monitoring/grafana/provisioning/datasources/prometheus.yml', 'monitoring/grafana/provisioning/dashboards/dashboards.yml', 'gitops/docker-compose.yml', 'gitops/argocd/application.yaml']]; json.load(open('monitoring/grafana/dashboards/container_monitoring.json', encoding='utf-8')); print('CONFIGS_OK')"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     Write-Host "[3/3] Checking Python static syntax across app/..." -ForegroundColor Cyan

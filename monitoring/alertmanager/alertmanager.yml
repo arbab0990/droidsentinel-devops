@@ -1,0 +1,15 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ["alertname"]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+  receiver: default-log
+
+receivers:
+  - name: default-log
+    webhook_configs:
+      - url: http://webapp:8000/health
+        send_resolved: true
