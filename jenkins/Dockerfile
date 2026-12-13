@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN git config --system --add safe.directory '*'
 
-ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false" \
+ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true" \
     CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
 
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
