@@ -81,7 +81,8 @@ pipeline {
                 sh '''
                     export APP_VERSION=${IMAGE_TAG}
                     export APP_IMAGE=${IMAGE_NAME}:${IMAGE_TAG}
-                    docker compose -p ${COMPOSE_PRJ} up -d postgres webapp cadvisor prometheus alertmanager grafana
+                    # Replace old webapp container with the newly built image while keeping DB and monitoring intact.
+                    docker compose -p ${COMPOSE_PRJ} up -d --no-deps webapp
                 '''
             }
         }
@@ -89,16 +90,18 @@ pipeline {
         stage('Healthcheck & Verify Monitoring') {
             steps {
                 sh '''
+                    APP_HOST=$(getent hosts webapp >/dev/null 2>&1 && echo webapp || echo 127.0.0.1)
+                    PROM_HOST=$(getent hosts prometheus >/dev/null 2>&1 && echo prometheus || echo 127.0.0.1)
                     for i in $(seq 1 15); do
-                        if curl -fsS http://127.0.0.1:${APP_PORT}/health; then
+                        if curl -fsS http://${APP_HOST}:${APP_PORT}/health; then
                             echo ""
                             break
                         fi
                         sleep 2
                     done
-                    curl -fsS http://127.0.0.1:${APP_PORT}/health | grep -q '"database":"connected"'
-                    curl -fsS http://127.0.0.1:${APP_PORT}/metrics | grep -q 'http_requests_total'
-                    curl -fsS http://127.0.0.1:9090/-/healthy
+                    curl -fsS http://${APP_HOST}:${APP_PORT}/health | grep -q '"database":"connected"'
+                    curl -fsS http://${APP_HOST}:${APP_PORT}/metrics | grep -q 'http_requests_total'
+                    curl -fsS http://${PROM_HOST}:9090/-/healthy
                 '''
             }
         }
