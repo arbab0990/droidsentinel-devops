@@ -10,7 +10,7 @@ Complete DevOps workflow covering **Git -> GitHub -> Jenkins -> Docker -> Monito
 - `docker-compose.yml` — Full containerized stack connected on bridge network `droidsentinel_net`:
   - `postgres` (`5432`, `pg_isready` healthcheck, persistent volume `pg_data`)
   - `webapp` (`8000`, depends on healthy `postgres`)
-  - `cadvisor` (`8080`, container CPU/memory/status metrics)
+  - `cadvisor` (`8088 -> 8080`, container CPU/memory/status metrics)
   - `prometheus` (`9090`, scrapes `webapp` + `cadvisor`, evaluates `alerts.yml`)
   - `grafana` (`3000`, pre-provisioned Prometheus datasource + `container_monitoring.json` dashboard)
   - `jenkins` (`8081`, optional `--profile jenkins` service)
@@ -31,7 +31,7 @@ docker compose up -d --build
 
 # 3. Open services
 # Web App:    http://localhost:8000  (health: /health, metrics: /metrics)
-# cAdvisor:   http://localhost:8080
+# cAdvisor:   http://localhost:8088
 # Prometheus: http://localhost:9090  (alerts: /alerts)
 # Grafana:    http://localhost:3000  (credentials configured locally)
 ```
