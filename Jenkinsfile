@@ -81,7 +81,7 @@ pipeline {
                 sh '''
                     export APP_VERSION=${IMAGE_TAG}
                     export APP_IMAGE=${IMAGE_NAME}:${IMAGE_TAG}
-                    docker compose -p ${COMPOSE_PRJ} up -d --remove-orphans postgres webapp cadvisor prometheus grafana
+                    docker compose -p ${COMPOSE_PRJ} up -d postgres webapp cadvisor prometheus alertmanager grafana
                 '''
             }
         }

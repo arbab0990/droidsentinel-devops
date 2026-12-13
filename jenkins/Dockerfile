@@ -18,6 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         docker-compose-plugin && \
     rm -rf /var/lib/apt/lists/*
 
+RUN git config --system --add safe.directory '*'
+
 ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false" \
     CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
 
