@@ -100,7 +100,7 @@ def test_endpoints_and_db_persistence(tmp_path):
         assert scans['scans'][0]['filename'] == 'demo.apk'
 
         html = index(session=session)
-        assert 'DroidSentinel APK Scanner' in html
+        assert 'DroidSentinel DevOps Security Portal' in html
         assert 'com.devops.sample' in html
 
         bad_upload = UploadFile(file=io.BytesIO(b'not-zip'), filename='bad.apk')
