@@ -76,6 +76,9 @@ pipeline {
                 sh '''
                     export APP_VERSION=${IMAGE_TAG}
                     export APP_IMAGE=${IMAGE_NAME}:${IMAGE_TAG}
+                    # The local demo PostgreSQL volume was initialized with droidpass.
+                    # Production deployments should inject this value from a secret store.
+                    export POSTGRES_PASSWORD=droidpass
                     # Replace old webapp container with the newly built image while keeping DB and monitoring intact.
                     docker compose -p ${COMPOSE_PRJ} up -d --no-deps webapp
                 '''
