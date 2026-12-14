@@ -38,5 +38,5 @@ docker compose up -d --build
 # Web App:    http://localhost:8000  (health: /health, metrics: /metrics)
 # cAdvisor:   http://localhost:8088
 # Prometheus: http://localhost:9090  (alerts: /alerts)
-# Grafana:    http://localhost:3000  (credentials configured locally)
+# Grafana:    http://localhost:3000  (credentials configured in .env)
 ```
