@@ -23,7 +23,10 @@ spec:
             - name: POSTGRES_USER
               value: droid
             - name: POSTGRES_PASSWORD
-              value: change-me
+              valueFrom:
+                secretKeyRef:
+                  name: droidsentinel-db
+                  key: postgres-password
           ports:
             - containerPort: 5432
 ---

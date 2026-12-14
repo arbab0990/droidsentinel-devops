@@ -22,7 +22,10 @@ spec:
             - name: APP_VERSION
               value: "1.0.0"
             - name: DATABASE_URL
-              value: postgresql+psycopg://droid:change-me@postgres:5432/droidsentinel
+              valueFrom:
+                secretKeyRef:
+                  name: droidsentinel-db
+                  key: database-url
           ports:
             - containerPort: 8000
           readinessProbe:

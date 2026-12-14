@@ -35,5 +35,6 @@
   - Roll out `1.0.1`: `.\gitops\rollout.ps1 -Version 1.0.1`
   - Roll back via Git: `.\gitops\rollback.ps1`
 - **ArgoCD GitOps**:
+  - Before sync, create the `droidsentinel-db` Secret in namespace `default` with `postgres-password` and `database-url` keys; do not commit secret values.
   - Update `repoURL` in `gitops/argocd/application.yaml` and apply: `kubectl apply -f gitops/argocd/application.yaml`
   - ArgoCD continuously syncs `gitops/k8s/` with `prune: true` and `selfHeal: true`, and supports one-click/CLI rollback via `argocd app rollback droidsentinel-gitops` or `git revert`.
