@@ -39,8 +39,8 @@
       "gridPos": { "x": 0, "y": 6, "w": 12, "h": 8 },
       "targets": [
         {
-          "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"droidsentinel.*\"}[1m]))",
-          "legendFormat": "{{name}}"
+          "expr": "sum by (id) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",id=~\"/docker/.+\"}[1m]))",
+          "legendFormat": "{{id}}"
         }
       ]
     },
@@ -51,8 +51,8 @@
       "gridPos": { "x": 12, "y": 6, "w": 12, "h": 8 },
       "targets": [
         {
-          "expr": "container_memory_working_set_bytes{name=~\"droidsentinel.*\"} / 1024 / 1024",
-          "legendFormat": "{{name}}"
+          "expr": "container_memory_working_set_bytes{job=\"cadvisor\",id=~\"/docker/.+\"} / 1024 / 1024",
+          "legendFormat": "{{id}}"
         }
       ]
     }

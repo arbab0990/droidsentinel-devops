@@ -92,7 +92,8 @@ pipeline {
                 sh '''
                     APP_HOST=$(getent hosts webapp >/dev/null 2>&1 && echo webapp || echo 127.0.0.1)
                     PROM_HOST=$(getent hosts prometheus >/dev/null 2>&1 && echo prometheus || echo 127.0.0.1)
-                    for i in $(seq 1 15); do
+                    # A freshly pulled image may need more than 30 seconds before Uvicorn is ready.
+                    for i in $(seq 1 45); do
                         if curl -fsS http://${APP_HOST}:${APP_PORT}/health; then
                             echo ""
                             break
