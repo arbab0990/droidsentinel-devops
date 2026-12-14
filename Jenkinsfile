@@ -29,22 +29,17 @@ pipeline {
 
         stage('Test Application') {
             steps {
-                sh '''
-                    python3 -m venv .venv-ci
-                    . .venv-ci/bin/activate
-                    pip install --upgrade pip
-                    pip install -r requirements.txt
-                    python -m pytest -v
-                '''
+                // Reuse the tested application image so CI does not depend on a
+                // fresh PyPI download on every build.
+                sh 'docker run --rm droidsentinel-web:1.0.0 python -m pytest -q'
             }
         }
 
         stage('Security Checks') {
             steps {
                 sh '''
-                    . .venv-ci/bin/activate
                     # 1. Static Application Security Testing (SAST) on Python source
-                    bandit -r app -ll -f json -o bandit-report.json
+                    docker run --rm droidsentinel-web:1.0.0 bandit -r app -ll
                     # 2. Enforce non-root runtime user in Dockerfile
                     grep -q "^USER appuser" Dockerfile
                 '''
