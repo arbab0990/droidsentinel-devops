@@ -28,7 +28,7 @@ services:
     image: droidsentinel-web:${APP_VERSION:-1.0.0}
     container_name: gitops-webapp
     ports:
-      - "8000:8000"
+      - "${APP_HOST_PORT:-8000}:8000"
     environment:
       APP_VERSION: ${APP_VERSION:-1.0.0}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-droid}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-droidsentinel}

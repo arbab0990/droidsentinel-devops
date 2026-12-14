@@ -7,3 +7,4 @@ jenkins_home/
 pg_data/
 trivy-report.*
 bandit-report.*
+.env

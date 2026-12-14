@@ -29,6 +29,9 @@
 
 ## Task 7: GitOps (Docker Compose + ArgoCD)
 - **Docker Compose GitOps**:
+  - If `gitops\.env` does not exist, copy `gitops\.env.example` to `gitops\.env` before the rollout.
+  - If the main stack is already using port `8000`, set `$env:APP_HOST_PORT = '8001'` before running the GitOps commands below; the setting defaults to `8000`.
+  - The rollout scripts commit the image version in `gitops\version.env`; local database credentials remain in the ignored `.env` file.
   - Roll out `1.0.1`: `.\gitops\rollout.ps1 -Version 1.0.1`
   - Roll back via Git: `.\gitops\rollback.ps1`
 - **ArgoCD GitOps**:

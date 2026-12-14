@@ -24,7 +24,7 @@ jobs:
             scm {
               git {
                 remote {
-                  url('/workspace/repo')
+                  url('${JENKINS_SCM_URL:-/workspace/repo}')
                 }
                 branch('*/main')
               }

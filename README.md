@@ -27,7 +27,12 @@ Complete DevOps workflow covering **Git -> GitHub -> Jenkins -> Docker -> Monito
 powershell -ExecutionPolicy Bypass -File .\verify.ps1
 
 # 2. Start the full Docker + PostgreSQL + Monitoring stack (requires Docker Desktop running)
+if (-not (Test-Path .\.env)) { Copy-Item .\.env.example .\.env }
 docker compose up -d --build
+
+# To use a reachable GitHub repository for Jenkins instead of the mounted local workspace,
+# set JENKINS_SCM_URL in .env and restart Jenkins. A private GitHub repository also needs
+# Jenkins credentials; the default /workspace/repo keeps local builds reproducible.
 
 # 3. Open services
 # Web App:    http://localhost:8000  (health: /health, metrics: /metrics)

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<YOUR-USERNAME>/<YOUR-DEVOPS-REPO>.git
+    repoURL: https://github.com/arbab0990/droidsentinel-devops.git
     targetRevision: main
     path: gitops/k8s
   destination:
