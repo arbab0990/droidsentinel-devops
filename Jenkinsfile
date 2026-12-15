@@ -5,7 +5,7 @@ pipeline {
         IMAGE_NAME  = 'droidsentinel-web'
         IMAGE_TAG   = "1.0.${env.BUILD_NUMBER}"
         APP_PORT    = '8000'
-        COMPOSE_PRJ = 'droidsentinel'
+        COMPOSE_PRJ = 'droidsentinel-devops'
     }
 
     triggers {
@@ -76,9 +76,9 @@ pipeline {
                 sh '''
                     export APP_VERSION=${IMAGE_TAG}
                     export APP_IMAGE=${IMAGE_NAME}:${IMAGE_TAG}
-                    # The local demo PostgreSQL volume was initialized with droidpass.
+                    # The local demo PostgreSQL volume was initialized with change-me.
                     # Production deployments should inject this value from a secret store.
-                    export POSTGRES_PASSWORD=droidpass
+                    export POSTGRES_PASSWORD=change-me
                     # Replace old webapp container with the newly built image while keeping DB and monitoring intact.
                     docker compose -p ${COMPOSE_PRJ} up -d --no-deps webapp
                 '''
