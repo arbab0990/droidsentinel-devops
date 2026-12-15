@@ -1,0 +1,3 @@
+DroidSentinel DevOps Project
+Deployment version: 1.0.1
+Environment: Development
