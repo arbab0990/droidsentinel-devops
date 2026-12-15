@@ -3,8 +3,7 @@
     Local verification script for the DevOps project (tests, SAST, config syntax).
 #>
 $ErrorActionPreference = 'Stop'
-$WorkspaceRoot = Split-Path -Parent $PSScriptRoot
-$Python = Join-Path $WorkspaceRoot 'android-anomaly\.venv\Scripts\python.exe'
+$Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 
 if (-not (Test-Path $Python)) {
     throw "Python 3.12 environment not found at $Python"
